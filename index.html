@@ -3187,6 +3187,12 @@
       try { return JSON.parse(decodeURIComponent(raw)); } catch (e) { return null; }
     }
 
+    // jam saat tombol export ditekan (waktu perangkat), format 24 jam HH:mm
+    function pdfNowTime() {
+      const n = new Date();
+      return String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
+    }
+
     function pdfFmtDate(v) {
       if (!v) return '';
       const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v);
@@ -3505,6 +3511,7 @@
       txt('Date:', 231.7, r1 + 11.0, { size: 11, align: 'right' });
       putFit(d.dateRequested, 242.6, r1 + 10.1, E - 242.6 - 5.4);
       txt('Time:', 393.8, r1 + 11.0, { size: 11, align: 'right' });
+      putFit(pdfNowTime(), 404.5, r1 + 10.1, G - 404.5 - 5.4);
 
       txt('End Use:', labelX, r2 + 11.0, { size: 11, align: 'center' });
       endLines.forEach((s, i) => txt(s, 197.8, r2 + 10.1 + i * LH));
@@ -3734,6 +3741,7 @@
       line(454.2, base + 48.3, 503.5, base + 48.3);
       txt('Date', 242.6, base + 56.5, SMALL);
       txt('Time', 459.6, base + 56.5, SMALL);
+      ctr(pdfNowTime(), 454.2, 503.5, base + 42.2);
 
       txt('*End Use:', 36.1, base + 72.95, LBL);
       endLines.forEach((s, i) => {
